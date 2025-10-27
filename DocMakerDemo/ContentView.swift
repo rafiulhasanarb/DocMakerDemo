@@ -25,11 +25,12 @@ struct ContentView: View {
                     Text("Sign Up")
                         .font(.headline)
                         .foregroundStyle(Color(.white))
-                        .padding(8)
+                        .frame(height: 40)
+                        .frame(maxWidth: .infinity)
                         .background(Color(.appPrimary))
-                        .cornerRadius(8)
+                        .cornerRadius(6)
                 }
-                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 20)
                 
                 NavigationLink(destination: LoginView()) {
                     Text("Already have an account?")
@@ -37,7 +38,6 @@ struct ContentView: View {
                         .foregroundStyle(Color(.black))
                 }
             }
-            .padding()
         }
     }
 }

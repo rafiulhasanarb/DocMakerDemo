@@ -11,6 +11,7 @@ struct SignUpView: View {
     
     @State private var email = ""
     @State private var password = ""
+    @State private var fullName = ""
     @State private var confirmPassword = ""
     @State private var isPasswordVisible = false
     @State private var isConfirmPasswordVisible = false
@@ -48,12 +49,12 @@ struct SignUpView: View {
                         // Password Field
                         Text("Password")
                         ZStack(alignment: .trailing) {
-                            if isPasswordVisible {
-                                TextField("Enter password...", text: $password)
-                            } else {
-                                SecureField("Enter password...", text: $password)
-                            }
-                            
+                            //if isPasswordVisible {
+                                //TextField("Enter password...", text: $password)
+                            //} else {
+                               SecureField("Enter password...", text: $password)
+                            //}
+                            /*
                             Button(action: {
                                 isPasswordVisible.toggle()
                             }) {
@@ -61,10 +62,11 @@ struct SignUpView: View {
                                     .foregroundColor(.gray)
                             }
                             .padding(.trailing, 16)
+                            */
                         }
                         .textFieldStyle(CustomTextFieldStyle())
                         .padding(.bottom)
-                        
+                        /*
                         // Confirm Password Field
                         Text("Confirm password")
                         ZStack(alignment: .trailing) {
@@ -84,11 +86,10 @@ struct SignUpView: View {
                         }
                         .textFieldStyle(CustomTextFieldStyle())
                         .padding(.bottom)
-                        
+                        */
                         Text("Full Name")
-                        TextField("Enter full name...", text: $email)
+                        TextField("Enter full name...", text: $fullName)
                             .textFieldStyle(CustomTextFieldStyle())
-                            .keyboardType(.emailAddress)
                             .autocapitalization(.none)
                             .padding(.bottom)
                     }
@@ -108,13 +109,14 @@ struct SignUpView: View {
                     .padding(.top)
                     .padding(.horizontal)
                     .disabled(!isFormValid)
-                    .opacity(isFormValid ? 1.0 : 0.6)
+                    //.opacity(isFormValid ? 1.0 : 0.6)
                     
                     // Already have account link
                     HStack {
                         Text("Already have an account?")
                             .font(.caption)
                             .foregroundColor(.secondary)
+                        
                         NavigationLink(destination: LoginView()) {
                             Text("login")
                                 .font(.caption)
@@ -154,10 +156,10 @@ struct SignUpView: View {
 struct CustomTextFieldStyle: TextFieldStyle {
     func _body(configuration: TextField<Self._Label>) -> some View {
         configuration
-            .padding()
+            .padding(8)
             .background(
-                RoundedRectangle(cornerRadius: 6)
-                    .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+                RoundedRectangle(cornerRadius: 4)
+                    .stroke(Color.gray.opacity(0.5), lineWidth: 1)
             )
     }
 }

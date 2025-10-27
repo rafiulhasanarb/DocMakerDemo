@@ -47,12 +47,12 @@ struct LoginView: View {
                         // Password Field
                         Text("Password")
                         ZStack(alignment: .trailing) {
-                            if isPasswordVisible {
-                                TextField("Enter password...", text: $password)
-                            } else {
+                            //if isPasswordVisible {
+                                //TextField("Enter password...", text: $password)
+                            //} else {
                                 SecureField("Enter password...", text: $password)
-                            }
-                            
+                            //}
+                            /*
                             Button(action: {
                                 isPasswordVisible.toggle()
                             }) {
@@ -60,6 +60,7 @@ struct LoginView: View {
                                     .foregroundColor(.gray)
                             }
                             .padding(.trailing, 16)
+                            */
                         }
                         .textFieldStyle(CustomTextFieldStyle())
                     }
@@ -71,13 +72,13 @@ struct LoginView: View {
                             .font(.headline)
                             .foregroundColor(.white)
                             .frame(maxWidth: .infinity)
-                            .frame(height: 50)
+                            .frame(height: 40)
                             .background(Color.primaryButton)
-                            .cornerRadius(10)
+                            .cornerRadius(6)
                     }
                     .padding()
                     .disabled(!isFormValid)
-                    .opacity(isFormValid ? 1.0 : 0.6)
+                    //.opacity(isFormValid ? 1.0 : 0.6)
                     
                     // Forgot password link
                     NavigationLink(destination: SignUpView()) {
